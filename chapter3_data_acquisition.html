@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 3 Data Acquisition Figures</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #fff;
+            color: #1a1a1a;
+            padding: 40px;
+        }
+
+        .figure-container {
+            max-width: 880px;
+            margin: 0 auto 80px auto;
+            text-align: center;
+        }
+
+        .figure-title {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #1a1a1a;
+        }
+
+        .figure-caption {
+            font-size: 12px;
+            color: #555;
+            margin-top: 14px;
+            font-style: italic;
+        }
+
+        /* ===== DATA PIPELINE DIAGRAM ===== */
+        .pipeline {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0;
+            padding: 30px 20px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            background: #fafbfc;
+        }
+
+        .sources-row {
+            display: flex;
+            gap: 24px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .source-box {
+            width: 250px;
+            padding: 16px;
+            border-radius: 8px;
+            border: 2px solid;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        .source-box .label {
+            font-weight: 600;
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+
+        .source-box .detail {
+            font-size: 11px;
+            color: #555;
+        }
+
+        .s1 {
+            background: #e3f2fd;
+            border-color: #1976D2;
+        }
+
+        .s2 {
+            background: #e8f5e9;
+            border-color: #388E3C;
+        }
+
+        .s3 {
+            background: #fff3e0;
+            border-color: #F57C00;
+        }
+
+        .arrow-block {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 8px 0;
+        }
+
+        .arrow-line {
+            width: 2px;
+            height: 20px;
+            background: #888;
+        }
+
+        .arrow-head {
+            width: 0;
+            height: 0;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-top: 10px solid #888;
+        }
+
+        .process-row {
+            display: flex;
+            gap: 24px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .process-box {
+            width: 250px;
+            padding: 14px;
+            border-radius: 8px;
+            border: 2px solid #78909C;
+            background: #ECEFF1;
+            text-align: center;
+        }
+
+        .process-box .label {
+            font-weight: 600;
+            font-size: 12px;
+            color: #37474F;
+            margin-bottom: 6px;
+        }
+
+        .process-box .steps {
+            font-size: 10.5px;
+            color: #546E7A;
+            text-align: left;
+            padding-left: 10px;
+        }
+
+        .process-box .steps div {
+            margin: 2px 0;
+        }
+
+        .process-box .steps div::before {
+            content: "▸ ";
+            color: #78909C;
+        }
+
+        .db-box {
+            padding: 20px 40px;
+            border-radius: 12px;
+            border: 3px solid #5C6BC0;
+            background: linear-gradient(135deg, #E8EAF6, #C5CAE9);
+            text-align: center;
+        }
+
+        .db-box .label {
+            font-weight: 700;
+            font-size: 14px;
+            color: #283593;
+        }
+
+        .db-box .detail {
+            font-size: 11px;
+            color: #3949AB;
+            margin-top: 4px;
+        }
+
+        .multi-arrow {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 100px;
+            height: 40px;
+        }
+
+        /* ===== CODE SCREENSHOTS ===== */
+        .code-container {
+            max-width: 780px;
+            margin: 0 auto 80px auto;
+        }
+
+        .code-window {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            margin-bottom: 16px;
+        }
+
+        .code-titlebar {
+            background: #2d2d2d;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .dot-r {
+            background: #ff5f57;
+        }
+
+        .dot-y {
+            background: #febc2e;
+        }
+
+        .dot-g {
+            background: #28c840;
+        }
+
+        .code-filename {
+            color: #999;
+            font-size: 12px;
+            font-family: 'Fira Code', monospace;
+            margin-left: 8px;
+        }
+
+        .code-body {
+            background: #1e1e1e;
+            padding: 20px;
+            overflow-x: auto;
+        }
+
+        pre {
+            margin: 0;
+            font-family: 'Fira Code', monospace;
+            font-size: 12.5px;
+            line-height: 1.7;
+        }
+
+        .ln {
+            color: #555;
+            user-select: none;
+            display: inline-block;
+            width: 30px;
+            text-align: right;
+            margin-right: 16px;
+        }
+
+        .kw {
+            color: #c586c0;
+        }
+
+        .fn {
+            color: #dcdcaa;
+        }
+
+        .str {
+            color: #ce9178;
+        }
+
+        .cm {
+            color: #6a9955;
+            font-style: italic;
+        }
+
+        .op {
+            color: #d4d4d4;
+        }
+
+        .var {
+            color: #9cdcfe;
+        }
+
+        .cls {
+            color: #4ec9b0;
+        }
+
+        .num {
+            color: #b5cea8;
+        }
+
+        .par {
+            color: #ffd700;
+        }
+
+        .ty {
+            color: #4ec9b0;
+        }
+
+        .bi {
+            color: #dcdcaa;
+        }
+
+        .none {
+            color: #569cd6;
+        }
+
+        .page-sep {
+            border: none;
+            border-top: 2px dashed #ccc;
+            margin: 60px auto;
+            max-width: 880px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =================== FIGURE 3.2: DATA ACQUISITION PIPELINE =================== -->
+    <div class="figure-container">
+        <div class="figure-title">Figure 3.2: Data Acquisition Pipeline</div>
+        <div class="pipeline">
+            <!-- Data Sources -->
+            <div class="sources-row">
+                <div class="source-box s1">
+                    <div class="label">UCI Diabetes 130-US Hospitals</div>
+                    <div class="detail">101,766 encounters<br />71,518 patients<br />130 hospitals (1999 to 2008)</div>
+                </div>
+                <div class="source-box s2">
+                    <div class="label">Dexcom CLARITY Exports</div>
+                    <div class="detail">CGM glucose readings<br />Insulin delivery events<br />Carbohydrate entries
+                    </div>
+                </div>
+                <div class="source-box s3">
+                    <div class="label">Abbott LibreView Exports</div>
+                    <div class="detail">Historic glucose (5-min)<br />Scan glucose (manual)<br />Rapid-acting insulin
+                        doses</div>
+                </div>
+            </div>
+
+            <!-- Arrows down -->
+            <div style="display:flex; gap:140px; justify-content:center;">
+                <div class="arrow-block">
+                    <div class="arrow-line"></div>
+                    <div class="arrow-head"></div>
+                </div>
+                <div class="arrow-block">
+                    <div class="arrow-line"></div>
+                    <div class="arrow-head"></div>
+                </div>
+                <div class="arrow-block">
+                    <div class="arrow-line"></div>
+                    <div class="arrow-head"></div>
+                </div>
+            </div>
+
+            <!-- Processing -->
+            <div class="process-row">
+                <div class="process-box">
+                    <div class="label">Batch Ingestion Pipeline</div>
+                    <div class="steps">
+                        <div>CSV Parsing (DictReader)</div>
+                        <div>Missing value replacement (? → NULL)</div>
+                        <div>Integer type coercion</div>
+                        <div>Patient deduplication</div>
+                        <div>Batch insert (5,000 rows)</div>
+                        <div>WAL journalling</div>
+                    </div>
+                </div>
+                <div class="process-box">
+                    <div class="label">Heuristic Format Detection</div>
+                    <div class="steps">
+                        <div>Read first 1,024 bytes of CSV</div>
+                        <div>Check for "Timestamp (Username)"</div>
+                        <div>Check for "Device Timestamp"</div>
+                        <div>Route to correct parser class</div>
+                    </div>
+                </div>
+                <div class="process-box">
+                    <div class="label">Normalised Extraction</div>
+                    <div class="steps">
+                        <div>Glucose readings → cgm_readings</div>
+                        <div>Insulin events → insulin_entries</div>
+                        <div>Carb events → nutrition_events</div>
+                        <div>23 medication columns → 1 table</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Arrows down -->
+            <div style="display:flex; gap:140px; justify-content:center;">
+                <div class="arrow-block">
+                    <div class="arrow-line"></div>
+                    <div class="arrow-head"></div>
+                </div>
+                <div class="arrow-block">
+                    <div class="arrow-line"></div>
+                    <div class="arrow-head"></div>
+                </div>
+                <div class="arrow-block">
+                    <div class="arrow-line"></div>
+                    <div class="arrow-head"></div>
+                </div>
+            </div>
+
+            <!-- Database -->
+            <div class="db-box">
+                <div class="label">SQLite Database (t1d_study_database.db)</div>
+                <div class="detail">12 Normalised Tables · Indexed on Timestamp Columns · Foreign Key Integrity Enforced
+                </div>
+            </div>
+        </div>
+        <div class="figure-caption">Figure 3.2: The three stream data acquisition pipeline showing data sources,
+            processing stages, and database storage.</div>
+    </div>
+
+    <hr class="page-sep">
+
+    <!-- =================== CODE: INGESTION PIPELINE =================== -->
+    <div class="code-container">
+        <div class="figure-title">Figure 3.3: Clinical Dataset Ingestion — Data Cleaning Functions
+            (ingest_diabetic_data.py)</div>
+        <div class="code-window">
+            <div class="code-titlebar">
+                <div class="dot dot-r"></div>
+                <div class="dot dot-y"></div>
+                <div class="dot dot-g"></div>
+                <span class="code-filename">src/ingestion/ingest_diabetic_data.py</span>
+            </div>
+            <div class="code-body">
+                <pre>
+<span class="ln">28</span><span class="cm"># The 23 medication columns in the CSV (columns 22-44)</span>
+<span class="ln">29</span><span class="var">MEDICATION_COLUMNS</span> <span class="op">=</span> <span class="op">[</span>
+<span class="ln">30</span>    <span class="str">"metformin"</span><span class="op">,</span> <span class="str">"repaglinide"</span><span class="op">,</span> <span class="str">"nateglinide"</span><span class="op">,</span> <span class="str">"chlorpropamide"</span><span class="op">,</span>
+<span class="ln">31</span>    <span class="str">"glimepiride"</span><span class="op">,</span> <span class="str">"acetohexamide"</span><span class="op">,</span> <span class="str">"glipizide"</span><span class="op">,</span> <span class="str">"glyburide"</span><span class="op">,</span>
+<span class="ln">32</span>    <span class="str">"tolbutamide"</span><span class="op">,</span> <span class="str">"pioglitazone"</span><span class="op">,</span> <span class="str">"rosiglitazone"</span><span class="op">,</span> <span class="str">"acarbose"</span><span class="op">,</span>
+<span class="ln">33</span>    <span class="str">"miglitol"</span><span class="op">,</span> <span class="str">"troglitazone"</span><span class="op">,</span> <span class="str">"tolazamide"</span><span class="op">,</span> <span class="str">"insulin"</span><span class="op">,</span>
+<span class="ln">34</span><span class="op">]</span>
+<span class="ln">35</span>
+<span class="ln">93</span><span class="kw">def</span> <span class="fn">clean</span><span class="op">(</span><span class="var">value</span><span class="op">:</span> <span class="ty">str</span><span class="op">):</span>
+<span class="ln">94</span>    <span class="str">"""Replace CSV '?' placeholders with None."""</span>
+<span class="ln">95</span>    <span class="kw">return</span> <span class="none">None</span> <span class="kw">if</span> <span class="var">value</span> <span class="op">==</span> <span class="str">"?"</span> <span class="kw">else</span> <span class="var">value</span>
+<span class="ln">96</span>
+<span class="ln">98</span><span class="kw">def</span> <span class="fn">int_or_none</span><span class="op">(</span><span class="var">value</span><span class="op">:</span> <span class="ty">str</span><span class="op">):</span>
+<span class="ln">99</span>    <span class="str">"""Convert to int, returning None for non-numeric values."""</span>
+<span class="ln">100</span>   <span class="kw">try</span><span class="op">:</span>
+<span class="ln">101</span>       <span class="kw">return</span> <span class="bi">int</span><span class="op">(</span><span class="var">value</span><span class="op">)</span>
+<span class="ln">102</span>   <span class="kw">except</span> <span class="op">(</span><span class="cls">ValueError</span><span class="op">,</span> <span class="cls">TypeError</span><span class="op">):</span>
+<span class="ln">103</span>       <span class="kw">return</span> <span class="none">None</span>
+</pre>
+            </div>
+        </div>
+        <div class="figure-caption">Figure 3.3: Data cleaning utility functions used during clinical dataset ingestion.
+            Missing values (represented as "?" in the source CSV) are converted to NULL, and numeric fields undergo safe
+            type coercion.</div>
+    </div>
+
+    <hr class="page-sep">
+
+    <!-- =================== CODE: FORMAT DETECTION =================== -->
+    <div class="code-container">
+        <div class="figure-title">Figure 3.4: Heuristic CGM Format Detection Logic (loader.py)</div>
+        <div class="code-window">
+            <div class="code-titlebar">
+                <div class="dot dot-r"></div>
+                <div class="dot dot-y"></div>
+                <div class="dot dot-g"></div>
+                <span class="code-filename">src/ingestion/loader.py</span>
+            </div>
+            <div class="code-body">
+                <pre>
+<span class="ln">13</span><span class="kw">def</span> <span class="fn">ingest_file</span><span class="op">(</span><span class="var">file_path</span><span class="op">:</span> <span class="ty">str</span><span class="op">,</span> <span class="var">patient_id</span><span class="op">:</span> <span class="ty">str</span><span class="op">,</span> <span class="var">device_id</span><span class="op">:</span> <span class="ty">int</span><span class="op">):</span>
+<span class="ln">14</span>    <span class="str">"""Detects format and ingests file into DB."""</span>
+<span class="ln">15</span>
+<span class="ln">16</span>    <span class="var">parser</span> <span class="op">=</span> <span class="none">None</span>
+<span class="ln">17</span>    <span class="kw">with</span> <span class="bi">open</span><span class="op">(</span><span class="var">file_path</span><span class="op">,</span> <span class="str">'r'</span><span class="op">,</span> <span class="var">encoding</span><span class="op">=</span><span class="str">'utf-8-sig'</span><span class="op">)</span> <span class="kw">as</span> <span class="var">f</span><span class="op">:</span>
+<span class="ln">18</span>        <span class="var">header</span> <span class="op">=</span> <span class="var">f</span><span class="op">.</span><span class="fn">read</span><span class="op">(</span><span class="num">1024</span><span class="op">)</span>
+<span class="ln">19</span>        <span class="kw">if</span> <span class="str">"Timestamp (Username)"</span> <span class="kw">in</span> <span class="var">header</span><span class="op">:</span>
+<span class="ln">20</span>            <span class="bi">print</span><span class="op">(</span><span class="str">"Format Detected: Dexcom"</span><span class="op">)</span>
+<span class="ln">21</span>            <span class="var">parser</span> <span class="op">=</span> <span class="cls">DexcomParser</span><span class="op">()</span>
+<span class="ln">22</span>        <span class="kw">elif</span> <span class="str">"Device Timestamp"</span> <span class="kw">in</span> <span class="var">header</span><span class="op">:</span>
+<span class="ln">23</span>            <span class="bi">print</span><span class="op">(</span><span class="str">"Format Detected: LibreView"</span><span class="op">)</span>
+<span class="ln">24</span>            <span class="var">parser</span> <span class="op">=</span> <span class="cls">LibreParser</span><span class="op">()</span>
+<span class="ln">25</span>        <span class="kw">else</span><span class="op">:</span>
+<span class="ln">26</span>            <span class="bi">print</span><span class="op">(</span><span class="str">"Unknown format."</span><span class="op">)</span>
+<span class="ln">27</span>            <span class="kw">return</span>
+<span class="ln">28</span>
+<span class="ln">29</span>    <span class="var">data</span> <span class="op">=</span> <span class="var">parser</span><span class="op">.</span><span class="fn">parse</span><span class="op">(</span><span class="var">file_path</span><span class="op">)</span>
+</pre>
+            </div>
+        </div>
+        <div class="figure-caption">Figure 3.4: The format detection algorithm reads the first 1,024 bytes of a CGM
+            export file and inspects the header for manufacturer-specific column names, routing the file to the
+            appropriate parser class.</div>
+    </div>
+
+    <hr class="page-sep">
+
+    <!-- =================== CODE: DEXCOM PARSER =================== -->
+    <div class="code-container">
+        <div class="figure-title">Figure 3.5: Dexcom CLARITY Parser — Glucose and Event Extraction (parsers.py)</div>
+        <div class="code-window">
+            <div class="code-titlebar">
+                <div class="dot dot-r"></div>
+                <div class="dot dot-y"></div>
+                <div class="dot dot-g"></div>
+                <span class="code-filename">src/ingestion/parsers.py</span>
+            </div>
+            <div class="code-body">
+                <pre>
+<span class="ln"> 7</span><span class="kw">class</span> <span class="cls">DexcomParser</span><span class="op">:</span>
+<span class="ln"> 8</span>    <span class="str">"""Parses standard Dexcom CLARITY Export CSVs."""</span>
+<span class="ln"> 9</span>
+<span class="ln">10</span>    <span class="kw">def</span> <span class="fn">parse</span><span class="op">(</span><span class="var">self</span><span class="op">,</span> <span class="var">file_path</span><span class="op">:</span> <span class="ty">str</span><span class="op">):</span>
+<span class="ln">11</span>        <span class="var">readings</span> <span class="op">=</span> <span class="op">[]</span>
+<span class="ln">12</span>        <span class="var">insulin_events</span> <span class="op">=</span> <span class="op">[]</span>
+<span class="ln">13</span>        <span class="var">nutrition_events</span> <span class="op">=</span> <span class="op">[]</span>
+<span class="ln">  </span>        <span class="cm">...</span>
+<span class="ln">43</span>        <span class="cm"># 1. Glucose Readings</span>
+<span class="ln">44</span>        <span class="kw">if</span> <span class="str">'Glucose Value (mg/dL)'</span> <span class="kw">in</span> <span class="var">row</span> <span class="kw">and</span> <span class="var">pd</span><span class="op">.</span><span class="fn">notna</span><span class="op">(</span><span class="var">row</span><span class="op">[</span><span class="str">'Glucose Value (mg/dL)'</span><span class="op">]):</span>
+<span class="ln">45</span>            <span class="var">val</span> <span class="op">=</span> <span class="var">row</span><span class="op">[</span><span class="str">'Glucose Value (mg/dL)'</span><span class="op">]</span>
+<span class="ln">46</span>            <span class="kw">if</span> <span class="var">val</span> <span class="op">></span> <span class="num">10</span><span class="op">:</span>
+<span class="ln">47</span>                <span class="var">readings</span><span class="op">.</span><span class="fn">append</span><span class="op">({</span>
+<span class="ln">48</span>                    <span class="str">'timestamp_utc'</span><span class="op">:</span> <span class="var">dt</span><span class="op">,</span>
+<span class="ln">49</span>                    <span class="str">'glucose_value'</span><span class="op">:</span> <span class="bi">int</span><span class="op">(</span><span class="var">val</span><span class="op">),</span>
+<span class="ln">50</span>                    <span class="str">'source_file'</span><span class="op">:</span> <span class="var">os</span><span class="op">.</span><span class="var">path</span><span class="op">.</span><span class="fn">basename</span><span class="op">(</span><span class="var">file_path</span><span class="op">)</span>
+<span class="ln">51</span>                <span class="op">})</span>
+<span class="ln">  </span>        <span class="cm">...</span>
+<span class="ln">73</span>        <span class="kw">return</span> <span class="op">{</span>
+<span class="ln">74</span>            <span class="str">'cgm_readings'</span><span class="op">:</span> <span class="var">readings</span><span class="op">,</span>
+<span class="ln">75</span>            <span class="str">'insulin_entries'</span><span class="op">:</span> <span class="var">insulin_events</span><span class="op">,</span>
+<span class="ln">76</span>            <span class="str">'nutrition_events'</span><span class="op">:</span> <span class="var">nutrition_events</span>
+<span class="ln">77</span>        <span class="op">}</span>
+</pre>
+            </div>
+        </div>
+        <div class="figure-caption">Figure 3.5: The DexcomParser class extracts glucose readings, insulin delivery
+            events, and carbohydrate entries from Dexcom CLARITY export files, applying value filtering (glucose > 10
+            mg/dL) to exclude sensor errors.</div>
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,37 @@
+﻿
+  UVA/Padova T1D Simulation
+  ========================
+  Patients : 3
+  Days     : 7
+  Timestep : 1.0 min
+  CGM rate : every 5.0 min
+  Seed     : 42
+  Database : C:\Users\MTN\OneDrive\Desktop\MTN\External Projects\Tariro - Closed loop Adaptive learning cotrol system\t1d_study_database.db
+
+  [1/3] Simulating Adult_01 (7 days)... done (0.1s)
+  [2/3] Simulating Adult_02 (7 days)... done (0.0s)
+  [3/3] Simulating Adult_03 (7 days)... done (0.0s)
+
+  ==============================================================
+  SIMULATION COMPLETE ù 0.1s total
+  ==============================================================
+  Patient           CGM  Insulin  Meals  Avg BG   TIR%   TBR%   TAR%
+  --------------------------------------------------------------
+  Adult_01        2,016       40     33   103.2 100.0%   0.0%   0.0%
+  Adult_02        2,016       37     30    79.5  84.4%  15.6%   0.0%
+  Adult_03        2,016       38     31    94.9  99.9%   0.1%   0.0%
+  --------------------------------------------------------------
+  TOTAL           6,048      115     94
+
+  DB: cgm_readings              =      6,053 rows
+
+  DB: insulin_entries           =        116 rows
+
+  DB: nutrition_events          =         94 rows
+
+  DB: virtual_patients          =          3 rows
+
+  DB: simulation_runs           =          3 rows
+
+  [DONE] Database closed.
+

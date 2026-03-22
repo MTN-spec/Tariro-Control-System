@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 3 — Tables & Figures</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+            background: #ffffff;
+            color: #1a1a1a;
+            padding: 40px;
+            line-height: 1.6;
+        }
+
+        .page-break {
+            page-break-after: always;
+            margin-bottom: 80px;
+            padding-bottom: 40px;
+            border-bottom: 2px dashed #ccc;
+        }
+
+        .table-container {
+            max-width: 900px;
+            margin: 0 auto 60px auto;
+            text-align: center;
+        }
+
+        .table-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #1a1a1a;
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            margin: 0 auto;
+            border: 1px solid #333;
+        }
+
+        thead th {
+            background: #2c3e50;
+            color: #ffffff;
+            font-weight: 600;
+            padding: 10px 14px;
+            text-align: left;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            border: 1px solid #1a2530;
+        }
+
+        tbody td {
+            padding: 9px 14px;
+            border: 1px solid #d0d0d0;
+            text-align: left;
+        }
+
+        tbody tr:nth-child(even) { background: #f5f7fa; }
+        tbody tr:nth-child(odd) { background: #ffffff; }
+
+        .symbol { font-style: italic; font-family: 'Times New Roman', serif; }
+        .unit { font-size: 12px; color: #555; }
+        .note { font-size: 11px; color: #666; margin-top: 8px; text-align: center; font-style: italic; }
+
+        /* Architecture Diagram */
+        .diagram-container {
+            max-width: 900px;
+            margin: 0 auto 60px auto;
+            text-align: center;
+        }
+
+        .arch-diagram {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            padding: 30px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background: #fdfdfd;
+        }
+
+        .arch-row {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .arch-box {
+            padding: 16px 22px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            text-align: center;
+            min-width: 180px;
+            border: 2px solid;
+        }
+
+        .box-db { background: #e8f4fd; border-color: #2196F3; color: #0d47a1; }
+        .box-ingest { background: #e8f5e9; border-color: #4CAF50; color: #1b5e20; }
+        .box-sim { background: #fff3e0; border-color: #FF9800; color: #e65100; }
+        .box-dash { background: #f3e5f5; border-color: #9C27B0; color: #4a148c; }
+        .box-ext { background: #fafafa; border-color: #9e9e9e; color: #424242; font-size: 11px; }
+
+        .arrow { font-size: 24px; color: #666; }
+        .arrow-down { transform: rotate(90deg); }
+
+        .glycaemic-highlight { font-weight: 600; }
+        .target-good { color: #2e7d32; }
+        .target-warn { color: #e65100; }
+
+        h2.section-label {
+            text-align: center;
+            font-size: 18px;
+            color: #2c3e50;
+            margin: 40px 0 30px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #2c3e50;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Technology stack table */
+        .tech-col { font-weight: 500; }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================================ -->
+    <!-- TABLE: Experimental Workflow Phases -->
+    <!-- ============================================================ -->
+    <div class="table-container page-break">
+        <div class="table-title">Table: Experimental Workflow Phases</div>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width:80px">Phase</th>
+                    <th>Activity</th>
+                    <th>Outcome</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Phase 1</strong></td>
+                    <td>Database and infrastructure development</td>
+                    <td>Relational database with clinical and simulated data</td>
+                </tr>
+                <tr>
+                    <td><strong>Phase 2</strong></td>
+                    <td>Virtual patient cohort generation</td>
+                    <td><em>N</em> = 50 parametrically diverse adult T1D patients</td>
+                </tr>
+                <tr>
+                    <td><strong>Phase 3</strong></td>
+                    <td>Open-loop simulation and baseline metrics</td>
+                    <td>Time-in-Range (TIR), Time-Below-Range (TBR), Time-Above-Range (TAR)</td>
+                </tr>
+                <tr>
+                    <td><strong>Phase 4</strong></td>
+                    <td>Closed-loop controller design and evaluation</td>
+                    <td>Comparative performance against open-loop baseline</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- FIGURE: System Architecture -->
+    <!-- ============================================================ -->
+    <div class="diagram-container page-break">
+        <div class="table-title">Figure 3.1: High-Level System Architecture of the Tariro Platform</div>
+        <div class="arch-diagram">
+            <!-- External Data Sources -->
+            <div class="arch-row">
+                <div class="arch-box box-ext">UCI Diabetes 130-US<br/>Hospitals Dataset</div>
+                <div class="arch-box box-ext">Dexcom / LibreView<br/>CGM Exports</div>
+            </div>
+            <div class="arrow">▼</div>
+            <!-- Ingestion Module -->
+            <div class="arch-row">
+                <div class="arch-box box-ingest">
+                    <strong>Ingestion Module</strong><br/>
+                    <span style="font-size:11px">Parsers + Loaders</span>
+                </div>
+            </div>
+            <div class="arrow">▼</div>
+            <!-- Database Module (Central) -->
+            <div class="arch-row">
+                <div class="arch-box box-sim">
+                    <strong>Simulation Module</strong><br/>
+                    <span style="font-size:11px">Bergman Model + Cohort Generator</span>
+                </div>
+                <div class="arrow">⟷</div>
+                <div class="arch-box box-db" style="min-width:220px; padding: 20px 28px;">
+                    <strong>Database Module</strong><br/>
+                    <span style="font-size:11px">SQLite / PostgreSQL<br/>12 Normalised Tables</span>
+                </div>
+                <div class="arrow">⟷</div>
+                <div class="arch-box box-dash">
+                    <strong>Dashboard Module</strong><br/>
+                    <span style="font-size:11px">HTTP Server + Chart.js</span>
+                </div>
+            </div>
+            <div class="arch-row" style="margin-top:10px;">
+                <div class="arch-box box-ext" style="font-size:10px">Virtual Patient<br/>Cohort (<em>n</em> = 50)</div>
+                <div style="width:280px"></div>
+                <div class="arch-box box-ext" style="font-size:10px">Web-Based Glucose<br/>Dynamics Explorer</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- TABLE: State Variables -->
+    <!-- ============================================================ -->
+    <div class="table-container page-break">
+        <div class="table-title">Table: State Variables of the Bergman Minimal Model</div>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width:100px">Symbol</th>
+                    <th>Description</th>
+                    <th style="width:100px">Units</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td class="symbol">G(t)</td><td>Plasma glucose concentration</td><td class="unit">mg/dL</td></tr>
+                <tr><td class="symbol">G<sub>i</sub>(t)</td><td>Interstitial glucose concentration (CGM proxy)</td><td class="unit">mg/dL</td></tr>
+                <tr><td class="symbol">X(t)</td><td>Insulin action variable (remote insulin effect)</td><td class="unit">1/min</td></tr>
+                <tr><td class="symbol">I<sub>sc</sub>(t)</td><td>Subcutaneous insulin compartment concentration</td><td class="unit">µU/mL</td></tr>
+                <tr><td class="symbol">I<sub>p</sub>(t)</td><td>Plasma insulin concentration</td><td class="unit">µU/mL</td></tr>
+                <tr><td class="symbol">Q<sub>sto</sub>(t)</td><td>Stomach carbohydrate content</td><td class="unit">mg</td></tr>
+                <tr><td class="symbol">Q<sub>gut</sub>(t)</td><td>Intestinal carbohydrate content</td><td class="unit">mg</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- TABLE: Default Bergman Model Parameters (Table 3.1) -->
+    <!-- ============================================================ -->
+    <div class="table-container page-break">
+        <div class="table-title">Table 3.1: Default Bergman Minimal Model Parameters for an Adult T1D Virtual Patient</div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Parameter</th>
+                    <th style="width:70px">Symbol</th>
+                    <th style="width:90px">Default</th>
+                    <th style="width:110px">Unit</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Body weight</td><td class="symbol">BW</td><td>70.0</td><td class="unit">kg</td><td>Patient body mass</td></tr>
+                <tr><td>Insulin sensitivity factor</td><td class="symbol">ISF</td><td>50.0</td><td class="unit">mg/dL per U</td><td>Glucose drop per unit insulin</td></tr>
+                <tr><td>Carbohydrate ratio</td><td class="symbol">CR</td><td>10.0</td><td class="unit">g/U</td><td>Carbohydrate grams per insulin unit</td></tr>
+                <tr><td>Basal insulin rate</td><td>—</td><td>1.0</td><td class="unit">U/hr</td><td>Background insulin delivery</td></tr>
+                <tr><td>Target glucose</td><td>—</td><td>110</td><td class="unit">mg/dL</td><td>Glycaemic target</td></tr>
+                <tr><td>Basal glucose</td><td class="symbol">G<sub>b</sub></td><td>110.0</td><td class="unit">mg/dL</td><td>Fasting glucose</td></tr>
+                <tr><td>Glucose effectiveness</td><td class="symbol">p<sub>1</sub></td><td>0.028</td><td class="unit">min⁻¹</td><td>Glucose self-regulation</td></tr>
+                <tr><td>Glucose distribution volume</td><td class="symbol">V<sub>g</sub></td><td>1.6</td><td class="unit">dL/kg</td><td>Volume of distribution</td></tr>
+                <tr><td>Basal insulin</td><td class="symbol">I<sub>b</sub></td><td>15.0</td><td class="unit">µU/mL</td><td>Resting plasma insulin</td></tr>
+                <tr><td>Insulin action decay</td><td class="symbol">p<sub>2</sub></td><td>0.025</td><td class="unit">min⁻¹</td><td>Remote insulin effect washout</td></tr>
+                <tr><td>Insulin sensitivity (kinetic)</td><td class="symbol">p<sub>3</sub></td><td>0.000013</td><td class="unit">min⁻¹ per µU/mL</td><td>Insulin-mediated glucose uptake</td></tr>
+                <tr><td>SC absorption time constant</td><td class="symbol">τ<sub>sc</sub></td><td>55.0</td><td class="unit">min</td><td>Subcutaneous depot delay</td></tr>
+                <tr><td>Gastric emptying rate</td><td class="symbol">k<sub>gut</sub></td><td>0.0278</td><td class="unit">min⁻¹</td><td>Stomach-to-gut transit</td></tr>
+                <tr><td>Intestinal absorption rate</td><td class="symbol">k<sub>abs</sub></td><td>0.0278</td><td class="unit">min⁻¹</td><td>Gut-to-plasma glucose appearance</td></tr>
+                <tr><td>Bioavailability</td><td class="symbol">f</td><td>0.90</td><td class="unit">—</td><td>Fraction of ingested carbs absorbed</td></tr>
+                <tr><td>CGM lag constant</td><td class="symbol">k<sub>gi</sub></td><td>0.04</td><td class="unit">min⁻¹</td><td>Plasma-to-interstitium glucose transfer</td></tr>
+                <tr><td>CGM noise std. dev.</td><td class="symbol">σ<sub>cgm</sub></td><td>5.0</td><td class="unit">mg/dL</td><td>Measurement noise magnitude</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- TABLE: Physiological Clamps -->
+    <!-- ============================================================ -->
+    <div class="table-container page-break">
+        <div class="table-title">Table: Physiological Clamps Applied at Each Timestep</div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Variable</th>
+                    <th style="width:150px">Lower Bound</th>
+                    <th style="width:150px">Upper Bound</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td class="symbol">G(t), G<sub>i</sub>(t)</td><td>30 mg/dL</td><td>600 mg/dL</td></tr>
+                <tr><td class="symbol">I<sub>p</sub>(t), X(t), I<sub>sc</sub>(t)</td><td>0</td><td>—</td></tr>
+                <tr><td class="symbol">Q<sub>sto</sub>(t), Q<sub>gut</sub>(t)</td><td>0</td><td>—</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- TABLE: Virtual Patient Cohort Sampling -->
+    <!-- ============================================================ -->
+    <div class="table-container page-break">
+        <div class="table-title">Table: Virtual Patient Cohort Sampling Distributions (n = 50)</div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Parameter</th>
+                    <th>Distribution</th>
+                    <th style="width:70px">Mean</th>
+                    <th style="width:70px">Std. Dev.</th>
+                    <th style="width:120px">Clamp Range</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Body weight (kg)</td><td>Gaussian</td><td>75</td><td>15</td><td>[45, 130]</td></tr>
+                <tr><td>Insulin sensitivity (mg/dL/U)</td><td>Gaussian</td><td>45</td><td>15</td><td>[15, 100]</td></tr>
+                <tr><td>Carbohydrate ratio (g/U)</td><td>Gaussian</td><td>12</td><td>4</td><td>[4, 25]</td></tr>
+                <tr><td>Basal rate (U/hr)</td><td>Gaussian</td><td>0.9</td><td>0.3</td><td>[0.3, 2.0]</td></tr>
+                <tr><td>Target glucose (mg/dL)</td><td>Uniform discrete</td><td>—</td><td>—</td><td>{100, 110, 120}</td></tr>
+                <tr><td>Kinetic parameters (p₁, p₂, p₃, τ<sub>sc</sub>, k<sub>gut</sub>, k<sub>abs</sub>)</td><td>±15% uniform perturbation</td><td>—</td><td>—</td><td>—</td></tr>
+                <tr><td class="symbol">V<sub>g</sub></td><td>±10% uniform perturbation</td><td>1.6</td><td>—</td><td>—</td></tr>
+                <tr><td class="symbol">σ<sub>cgm</sub></td><td>Uniform</td><td>—</td><td>—</td><td>[3.0, 7.0]</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- TABLE: Meal Schedule (Table 3.2) -->
+    <!-- ============================================================ -->
+    <div class="table-container page-break">
+        <div class="table-title">Table 3.2: Meal Schedule Generation Parameters</div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Meal</th>
+                    <th style="width:120px">Nominal Time</th>
+                    <th style="width:120px">Time Std. Dev.</th>
+                    <th style="width:120px">Carbs Mean (g)</th>
+                    <th style="width:130px">Carbs Std. Dev. (g)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><strong>Breakfast</strong></td><td>07:00</td><td>30 min</td><td>45</td><td>15</td></tr>
+                <tr><td><strong>Lunch</strong></td><td>12:30</td><td>30 min</td><td>60</td><td>20</td></tr>
+                <tr><td><strong>Dinner</strong></td><td>18:30</td><td>45 min</td><td>70</td><td>20</td></tr>
+                <tr><td>Morning snack</td><td>10:00</td><td>20 min</td><td>15</td><td>5</td></tr>
+                <tr><td>Afternoon snack</td><td>15:30</td><td>30 min</td><td>20</td><td>8</td></tr>
+                <tr><td>Evening snack</td><td>21:00</td><td>30 min</td><td>15</td><td>5</td></tr>
+            </tbody>
+        </table>
+        <div class="note">Each snack has a 50% inclusion probability per day. Main meals clamped to [10, 150] g; snacks to [5, 50] g.</div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- TABLE: Glycaemic Outcome Metrics -->
+    <!-- ============================================================ -->
+    <div class="table-container page-break">
+        <div class="table-title">Table: Glycaemic Outcome Metrics (International Consensus on Time in Range)</div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Metric</th>
+                    <th>Definition</th>
+                    <th style="width:130px">Clinical Target</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Time in Range (TIR)</strong></td>
+                    <td>Percentage of CGM readings between 70–180 mg/dL</td>
+                    <td class="glycaemic-highlight target-good">&gt; 70%</td>
+                </tr>
+                <tr>
+                    <td><strong>Time Below Range (TBR)</strong></td>
+                    <td>Percentage of CGM readings &lt; 70 mg/dL</td>
+                    <td class="glycaemic-highlight target-warn">&lt; 4%</td>
+                </tr>
+                <tr>
+                    <td><strong>Time Above Range (TAR)</strong></td>
+                    <td>Percentage of CGM readings &gt; 180 mg/dL</td>
+                    <td class="glycaemic-highlight target-warn">&lt; 25%</td>
+                </tr>
+                <tr>
+                    <td><strong>Mean Glucose</strong></td>
+                    <td>Arithmetic mean of all CGM readings</td>
+                    <td>—</td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="note">Based on Battelino et al. (2019), Diabetes Care, 42(8), pp. 1593–1603.</div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- TABLE: Technology Stack -->
+    <!-- ============================================================ -->
+    <div class="table-container">
+        <div class="table-title">Table: Technology Stack</div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Component</th>
+                    <th>Technology</th>
+                    <th>Justification</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td class="tech-col">Programming language</td><td>Python 3</td><td>Rich scientific computing ecosystem (NumPy, pandas)</td></tr>
+                <tr><td class="tech-col">Database engine</td><td>SQLite 3 (dev) / PostgreSQL (prod)</td><td>Zero-configuration for research; PostgreSQL for scalability</td></tr>
+                <tr><td class="tech-col">Data manipulation</td><td>Pandas, CSV module</td><td>Efficient tabular data processing</td></tr>
+                <tr><td class="tech-col">Visualisation</td><td>Chart.js, HTML5/CSS3</td><td>Interactive, accessible data exploration</td></tr>
+                <tr><td class="tech-col">Web server</td><td>Python http.server / socketserver</td><td>Lightweight, dependency-free dashboard hosting</td></tr>
+                <tr><td class="tech-col">Version control</td><td>Git</td><td>Change tracking and reproducibility</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>

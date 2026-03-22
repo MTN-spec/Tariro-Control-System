@@ -1,0 +1,7 @@
+Timestamp (Username),Glucose Value (mg/dL),Event Subtype,Event Value (mg/dL),Event Info,Source Device ID
+2025-01-01 08:00:00,120,,,Dexcom G6
+2025-01-01 08:05:00,125,,,Dexcom G6
+2025-01-01 08:10:00,130,,,Dexcom G6
+2025-01-01 08:15:00,,Carbs,45,,
+2025-01-01 08:15:00,,Insulin,3.5,,
+2025-01-01 08:20:00,140,,,Dexcom G6

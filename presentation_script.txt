@@ -1,0 +1,30 @@
+PRESENTATION WALKTHROUGH SCRIPT
+===============================
+Dashboard Link: http://localhost:8000
+
+Step 1: Introduction
+- Action: Open the dashboard in your browser.
+- Say: "This is the System Monitor. It shows a baseline 24-hour trace for one of our virtual patients."
+
+Step 2: Explain Metrics
+- Action: Point to the top three metric cards.
+- Say: "We track clinical metrics from Chapter 3: Current Glucose, Time in Range (TIR), and Safety Status (Hypo risk)."
+
+Step 3: The Operator Panel
+- Action: Scroll down to the "Operator Controls" section.
+- Say: "As the operator, I can introduce physiological disturbances to test our mathematical model live."
+
+Step 4: Scenario 1 - Meal without Insulin
+- Action: Type '80' into Meal Intake (Carbs g). Enter '0' in Manual Bolus. Click "Inject & Monitor Response".
+- Say: "I am simulating an 80g meal. The model computes the 4-hour forward response."
+- Action: Wait 5 seconds. Point to the new spike on the chart.
+- Say: "Notice the immediate hyperglycaemic spike on the chart, proving the model handles meal absorption accurately."
+
+Step 5: Scenario 2 - Corrective Action
+- Action: Type '0' into Meal Intake. Enter '10' in Manual Bolus. Click "Inject & Monitor Response".
+- Say: "Now, I am intervening with 10 units of insulin."
+- Action: Wait 5 seconds. Point to the curve dropping.
+- Say: "The mathematical model accurately predicts the insulin clearance, bringing the glucose curve safely back down."
+
+Step 6: Conclusion
+- Say: "This proves our mathematical foundation accurately simulates and visually reports closed-loop dynamics."

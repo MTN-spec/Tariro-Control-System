@@ -1,0 +1,121 @@
+CREATE TABLE patients (
+    patient_id TEXT PRIMARY KEY,
+    clinic_mrn TEXT UNIQUE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+)
+
+CREATE TABLE devices (
+    device_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    patient_id TEXT,
+    device_type TEXT,
+    manufacturer TEXT,
+    serial_number TEXT,
+    FOREIGN KEY(patient_id) REFERENCES patients(patient_id)
+)
+
+CREATE TABLE sqlite_sequence(name,seq)
+
+CREATE TABLE cgm_readings (
+    reading_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    patient_id TEXT,
+    timestamp_utc TIMESTAMP,
+    glucose_value INTEGER,
+    trend_arrow TEXT,
+    FOREIGN KEY(patient_id) REFERENCES patients(patient_id)
+)
+
+CREATE TABLE insulin_entries (
+    entry_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    patient_id TEXT,
+    timestamp_utc TIMESTAMP,
+    dose_type TEXT,
+    amount_units REAL,
+    FOREIGN KEY(patient_id) REFERENCES patients(patient_id)
+)
+
+CREATE TABLE patient_demographics (
+    demo_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    patient_nbr INTEGER UNIQUE NOT NULL,
+    patient_id TEXT,
+    race TEXT,
+    gender TEXT,
+    age_range TEXT,
+    weight TEXT,
+    FOREIGN KEY(patient_id) REFERENCES patients(patient_id)
+)
+
+CREATE TABLE hospital_encounters (
+    encounter_id INTEGER PRIMARY KEY,
+    patient_nbr INTEGER NOT NULL,
+    admission_type_id INTEGER,
+    discharge_disposition_id INTEGER,
+    admission_source_id INTEGER,
+    time_in_hospital INTEGER,
+    num_lab_procedures INTEGER,
+    num_procedures INTEGER,
+    num_medications INTEGER,
+    number_outpatient INTEGER,
+    number_emergency INTEGER,
+    number_inpatient INTEGER,
+    diag_1 TEXT,
+    diag_2 TEXT,
+    diag_3 TEXT,
+    number_diagnoses INTEGER,
+    max_glu_serum TEXT,
+    a1c_result TEXT,
+    change TEXT,
+    diabetes_med TEXT,
+    readmitted TEXT,
+    FOREIGN KEY(patient_nbr) REFERENCES patient_demographics(patient_nbr)
+)
+
+CREATE TABLE encounter_medications (
+    med_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    encounter_id INTEGER NOT NULL,
+    medication_name TEXT NOT NULL,
+    status TEXT CHECK(status IN ('No', 'Steady', 'Up', 'Down')),
+    FOREIGN KEY(encounter_id) REFERENCES hospital_encounters(encounter_id)
+)
+
+CREATE TABLE virtual_patients (
+    vp_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    patient_id TEXT,
+    label TEXT NOT NULL,
+    body_weight_kg REAL NOT NULL,
+    insulin_sensitivity REAL NOT NULL,
+    carb_ratio REAL NOT NULL,
+    basal_rate REAL NOT NULL,
+    target_glucose INTEGER DEFAULT 110,
+    k1 REAL DEFAULT 0.065,
+    k2 REAL DEFAULT 0.079,
+    ki REAL DEFAULT 0.0018,
+    ke REAL DEFAULT 0.138,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+)
+
+CREATE TABLE simulation_runs (
+    run_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    vp_id INTEGER NOT NULL,
+    start_time TIMESTAMP NOT NULL,
+    end_time TIMESTAMP NOT NULL,
+    duration_hours REAL NOT NULL,
+    dt_minutes REAL DEFAULT 1.0,
+    cgm_sample_minutes REAL DEFAULT 5.0,
+    scenario TEXT,
+    controller_type TEXT DEFAULT 'open_loop',
+    notes TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY(vp_id) REFERENCES virtual_patients(vp_id)
+)
+
+CREATE TABLE nutrition_events (
+    event_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    patient_id TEXT,
+    timestamp_utc TIMESTAMP NOT NULL,
+    carbs_grams INTEGER,
+    activity_type TEXT,
+    notes TEXT,
+    simulation_run_id INTEGER,
+    FOREIGN KEY(simulation_run_id) REFERENCES simulation_runs(run_id)
+)
+
